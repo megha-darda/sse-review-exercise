@@ -16,8 +16,11 @@ import numpy as np
 def read_config(filename: str = "config.ini") -> dict:
     """Read simulation parameters from a configuration file."""
     config = configparser.ConfigParser()
-    config.read(filename)
-
+    read_files = config.read(filename)
+    if not read_files:
+        raise FileNotFoundError(f"Configuration file '{filename}' not found.")
+    if "simulation" not in config:
+        raise KeyError(f"Section 'simulation' not found in configuration file '{filename}'.")
     p = config["simulation"]
     params = {
         "alpha": float(p.get("alpha", 1.0)),
